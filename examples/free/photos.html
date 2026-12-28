@@ -1,0 +1,21 @@
+<style>body{padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:18px}.box{border:2px dashed var(--edge);padding:14px;min-height:400px}.box.over{border-color:var(--ink);background:#eef3f1}h2{margin:0 0 10px;font-size:19px}.in{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.ph{border:1px solid var(--line);background:#fff;padding:8px;text-align:left;cursor:grab}.ph svg{display:block;width:100%;height:auto;pointer-events:none}.ph span{display:block;padding-top:6px}@media(max-width:600px){body{grid-template-columns:1fr;padding:12px}.box{min-height:150px}}</style>
+<section class="box" data-to="keep"><h2>Keep</h2><div class="in"></div></section>
+<section class="box" data-to="drop"><h2>Drop</h2><div class="in"></div></section>
+<script>
+const art={
+ beach:'<rect width="120" height="80" fill="#a8d5e5"/><circle cx="92" cy="20" r="10" fill="#f4c542"/><rect y="44" width="120" height="14" fill="#2b7f8c"/><rect y="58" width="120" height="22" fill="#ecd9a7"/>',
+ dog:'<rect width="120" height="80" fill="#cfe0c3"/><ellipse cx="58" cy="52" rx="28" ry="15" fill="#8a5a33"/><circle cx="88" cy="36" r="12" fill="#8a5a33"/><path d="M38 60v14M52 64v10M66 64v10M78 60v14M30 46l-10-12" stroke="#8a5a33" stroke-width="5"/>',
+ blurry:'<rect width="120" height="80" fill="#b9bdc4"/><ellipse cx="50" cy="44" rx="40" ry="22" fill="#a2a7b1"/><ellipse cx="78" cy="38" rx="30" ry="20" fill="#959ba8" opacity=".6"/>',
+ cake:'<rect width="120" height="80" fill="#f6dfe2"/><rect x="30" y="38" width="60" height="30" fill="#a55a6b"/><rect x="30" y="34" width="60" height="9" fill="#fff"/><path d="M45 34V20M60 34V20M75 34V20" stroke="#c93d12" stroke-width="3"/>',
+ thumb:'<rect width="120" height="80" fill="#8fb0c4"/><path d="M0 80V22q24-16 46 8 16 26 8 50z" fill="#e0a98a"/>',
+ hill:'<rect width="120" height="80" fill="#dfeaf0"/><path d="M0 80L40 26l24 30 18-20 38 44z" fill="#4e7d5b"/>'};
+const names={beach:"Beach",dog:"Dog in the park",blurry:"Blurry evening",cake:"Birthday cake",thumb:"Thumb on the lens",hill:"The hill"};
+let at=saved||suggested||{keep:Object.keys(art),drop:[]};
+const list=l=>l.map(k=>names[k].toLowerCase()).join(", ")||"nothing";
+function draw(focus){for(const to of["keep","drop"])document.querySelector(`[data-to=${to}] .in`).innerHTML=at[to].map(k=>`<button class="ph" draggable="true" data-id="${k}"><svg viewBox="0 0 120 80">${art[k]}</svg><span>${names[k]}</span></button>`).join("");if(focus)document.querySelector(`[data-id=${focus}]`).focus()}
+function put(k,to){at={keep:at.keep.filter(x=>x!==k),drop:at.drop.filter(x=>x!==k)};at[to].push(k);draw(k);decide({say:`Keep ${list(at.keep)}. Drop ${list(at.drop)}.`,data:at})}
+addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b)put(b.dataset.id,b.closest("[data-to]").dataset.to==="keep"?"drop":"keep")});
+addEventListener("dragstart",e=>e.dataTransfer.setData("text/plain",e.target.closest("[data-id]").dataset.id));
+document.querySelectorAll(".box").forEach(b=>{b.ondragover=e=>{e.preventDefault();b.classList.add("over")};b.ondragleave=()=>b.classList.remove("over");b.ondrop=e=>{e.preventDefault();b.classList.remove("over");put(e.dataTransfer.getData("text/plain"),b.dataset.to)}});
+draw();
+</script>

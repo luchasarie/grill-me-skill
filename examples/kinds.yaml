@@ -1,0 +1,89 @@
+title: How `/grill-me` asks you things
+ask: You asked for one page per interview instead of questions in the terminal.
+context:
+  - {head: What happens now, text: "I ask in the terminal, and you scroll back to find the options.", pic: {chat: ["me: Which of these four?", "you: Which four?"]}}
+  - {head: How often it was used, pic: {share: 42 of 340 sessions}}
+settled: [The page opens from disk., No account is needed.]
+later: [Replacing the old skill]
+decisions:
+  - id: shape
+    tab: The shape
+    q: What does one question look like?
+    undo: 1
+    guess:
+      say: you decide faster from a picture than from a paragraph
+      because: You called the picture questions the best part.
+      ask: Which one would you rather open on a Monday?
+      keep: true
+      answers:
+        - {id: picture, label: One picture and two buttons, pic: {screen: ["# Where does it live?", "~a drawing~", "(x) On your disk", "( ) On a server", "[Next] [Skip]"]}}
+        - {id: text, label: A text you can search, say: you want everything as text, pic: {code: "$ /grill-me pricing\n1. Who pays?\n2. How much?\n3. From when?"}}
+        - {id: talk, label: A conversation, say: "you'd rather talk it through", pic: {people: ["ok You: Who pays?", "happy Leo: The shops [store]"]}}
+    options:
+      - {id: page, name: A page, what: Opens in the browser., pic: {screen: ["# Question", "(x) picked", "( ) other", "[Next]"]}, good: [Shows pictures], bad: [One more window], marks: {see: 5, time: 40}}
+      - {id: term, name: The terminal, what: Stays where you type., pic: {code: "$ /grill-me pricing\n1) yes  2) no"}, good: [Nothing to open], bad: [No pictures], marks: {see: 1, time: 5}}
+      - {id: files, name: A folder of notes, what: One file per question., pic: {files: ["round-1/", "  question.md", "  answer.md"]}, good: [Easy to search], bad: [Slow to answer], more: "It would also work on the phone, through the vault.", marks: {see: "?", time: 15}}
+    criteria: [{id: see, name: You see the choice, draw: dots}, {id: time, name: Time to prepare, unit: seconds, less: true}]
+    pick: {id: page, why: The choice is visible at once., sure: 3, unless: you work over ssh}
+    shifts:
+      - {when: shape.guess = text, id: term, why: Text is searchable there., sure: 2, first: time}
+      - {when: shape.guess = talk, id: term, why: That is where we already talk., sure: 1}
+  - id: build
+    tab: How it's made
+    q: How does a page come to be?
+    options:
+      - {id: script, name: A script draws it, pic: {flow: "[file-text] Notes > [scroll-text] Script > [app-window*] Page"}, good: ["Cheap: 3,000 words of notes", Always looks the same, Errors are caught before you see them], bad: [Only the pictures it knows]}
+      - {id: hand, name: I write each page, pic: [{people: [sad You]}, {flow: "[bot] Me <> [app-window] Page"}], good: [Any picture], bad: ["Slow and expensive!"], moves: [{on: speed, text: 6 minutes more}]}
+      - {id: mix, name: "Script, with my own drawings", pic: {layers: [Skill, Script, Page, Drawing]}, good: [Both]}
+      - {id: svg, name: Drawings only, pic: {svg: "<rect width='240' height='112' fill='#f0f4f1'/><circle cx='80' cy='56' r='30' fill='#2b7f8c'/><path d='M130 80L160 30L190 80Z' fill='#c9a13a'/>"}, good: [Beautiful]}
+      - {id: none, name: No page, pic: {parts: {Writing: 60, Checking: 25, "Waiting!": 15}}, good: [Nothing to build]}
+    pick: {id: script, why: It costs a tenth and can't look broken., sure: 3}
+    shifts: [{when: shape = term, id: none, why: The terminal needs no page.}]
+  - id: ready
+    tab: Before you see it
+    kind: many
+    q: What do I check before I show you a page?
+    options:
+      - {id: words, name: The words read well, what: A fresh reader understands them., good: [You never decode anything], moves: [{on: speed, text: 1 minute more}]}
+      - {id: links, name: Every link works}
+      - {id: looks, name: A look at the screen, bad: [Costs a screenshot]}
+    pick: {ids: [words, looks], why: Those two went wrong last time., sure: 2}
+  - id: sequence
+    tab: What comes first
+    kind: rank
+    q: In which order do I ask?
+    options:
+      - {id: hard, name: What can't be undone, pic: {icons: ["lock!"]}, good: [The rest follows from it], marks: {gain: 5}}
+      - {id: taste, name: Matters of taste, pic: {icons: [palette]}, marks: {gain: 2}}
+      - {id: money, name: What costs money, pic: {bars: {Now: 10, Later: 40}}, marks: {gain: 4}}
+    criteria: [{id: gain, name: Settles other questions, draw: dots}]
+    pick: {ids: [hard, money, taste], why: Early answers make later questions disappear., sure: 2}
+  - id: speed
+    tab: Wait at most
+    kind: scale
+    q: How long may a page take?
+    scale: {min: 1, max: 15, step: 1, unit: minutes, left: quick and rough, right: slow and polished, points: {2: text only, 5: "pictures from the list", 12: drawn by hand}}
+    pick: {at: 5, why: You are still in the subject after five minutes., sure: 2}
+    shifts: [{when: build = hand, at: 12, why: Drawing by hand takes that long.}]
+  - id: tone
+    tab: The tone
+    kind: scale
+    q: How hard may I push back?
+    scale: {left: gentle, right: merciless}
+    pick: {at: 7, why: You asked to be grilled., sure: 2}
+  - id: name
+    tab: The name
+    kind: open
+    q: What do you call it?
+    pic: {icons: ["tag*:its name", "message-circle:what you type"]}
+    starters: [grill-me, ask-me, decide]
+    pick: {text: grill-me, why: You already type it., sure: 2}
+  - id: go
+    tab: Go ahead
+    kind: yes
+    q: Shall I start?
+    statement: I replace the terminal questions with pages, starting with the next interview.
+    pic: {time: {Today: a test, Monday: first real one, "Friday*": the old one goes}}
+    pick: {why: Everything above can be undone in a minute.}
+clashes: [{when: shape = term & build = script, text: The terminal can't show a drawn page.}]
+calls: [{say: Pages are kept for a year., why: They are small.}, {say: File names start with the date.}]

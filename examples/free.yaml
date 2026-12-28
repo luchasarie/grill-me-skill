@@ -1,0 +1,30 @@
+title: The summer photos
+ask: Sort the photos and shorten the letter
+
+decisions:
+  photos:
+    tab: Photos
+    kind: free
+    q: Which photos go into the album?
+    note: Drag a photo to the other side, or click it.
+    html: free/photos.html
+    pick:
+      say: Keep beach, dog in the park, birthday cake, the hill. Drop blurry evening, thumb on the lens.
+      data: {keep: [beach, dog, cake, hill], drop: [blurry, thumb]}
+      why: Two of the six show nothing you would look at again.
+      sure: 3
+
+  letter:
+    tab: Letter
+    kind: free
+    q: Which sentences should go?
+    note: Click a sentence to cut it.
+    html: free/letter.html
+
+  send:
+    tab: Sending
+    q: How do you send it?
+    options:
+      mail: {name: By email, good: everyone has it, bad: large photos get lost}
+      print: {name: Printed, good: nobody has to log in, bad: takes a week}
+    pick: {id: mail, why: Four photos fit in one email., sure: 2}

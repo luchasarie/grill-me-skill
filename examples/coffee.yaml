@@ -1,0 +1,229 @@
+title: The monthly coffee box
+ask: You asked me to start a monthly coffee box that people subscribe to, on sale on 2 March 2027.
+context:
+  - Sales jump at Christmas and sink in between. A box that goes out every month gives Ana steady work and you steady income.
+  - head: Where my numbers come from
+    text: In November you emailed three prices to part of your 4,000 customers. This many wanted the box. Everything I calculate is an estimate from that.
+    pic: {bars: {at R$79: 9%, at R$99: 6%, at R$119: 3%}}
+settled:
+  - One box a month, posted on the first Thursday.
+  - Ana roasts on Tuesday. Coffee has to leave by Thursday, so she has two days to pack.
+later: [Sending any email to customers., Charging anybody's card.]
+
+decisions:
+  - id: box
+    tab: What's inside
+    q: What does somebody find when they open it?
+    undo: {level: 2, text: You can change it for the next month. People notice if it gets smaller.}
+    note: Anything that must or must not be in there?
+    guess:
+      say: the coffees change every month
+      because: Your website shows a new one most months.
+      ask: What does your year of coffees look like?
+      answers:
+        - {id: new, label: A new coffee every month, pic: {icons: [coffee:January, bean:February, leaf:March, cherry:April]}}
+        - {id: fixed, label: "The same three, all year", say: it's mostly the same three coffees, pic: {icons: [coffee, coffee, coffee]}}
+        - {id: season, label: New ones with each season, say: the coffees change with the season, pic: {icons: [sun:summer, leaf:autumn, snowflake:winter, flower:spring]}}
+    options:
+      - {id: one, name: One big bag, what: 500 g of one coffee., pic: {icons: [package]}, good: [Ana packs it fastest, "The cheapest to make, R$36"], bad: ["If they don't like it, the whole month is lost", Feels like a normal order], more: "People who drink the same coffee every day like this one. It is also the easiest to copy: any roaster can post a bag.", marks: {wow: 1, cost: 36, safe: 1}, do: Put one 500 g bag of a single coffee in every box, moves: [{on: price, text: "R$7,702 a month, R$240 more"}]}
+      - {id: two, name: Two coffees, what: "Two bags of 250 g, a safe one and a surprise.", pic: {icons: [package, package]}, good: [There is always one they like, "Costs almost the same, R$37"], bad: [Ana has to finish two roasts on the same Tuesday], more: "The surprise bag is a reason to open the box, and the safe one is a reason to stay.", marks: {wow: 4, cost: 37, safe: 4}, do: "Put two 250 g bags in every box: a safe one and a surprise"}
+      - {id: four, name: Four small tastings, what: Four bags of 125 g., pic: {icons: [package, package, package, package]}, good: [The most fun to open, Good for a gift], bad: [Each bag is gone in four or five days, R$6 more per box], more: It sells the first box well. By the third month many people want one coffee they can keep drinking., marks: {wow: 3, cost: 43, safe: 3}, do: Put four 125 g bags in every box, moves: [{on: price, text: "R$6,022 a month, R$1,440 less"}]}
+      - {id: choose, name: They pick two, what: "Two bags of 250 g, chosen on the website every month.", pic: {icons: [package, "circle-help:you choose"]}, good: [Nobody gets a coffee they dislike], bad: [Needs a page that takes two weeks to build, "Ana packs every box differently, which adds R$6"], more: Choosing is nice in month one and a chore in month six. Whoever forgets to choose gets our pick., marks: {wow: 2, cost: 43, safe: 5}, do: Let every subscriber choose two 250 g bags on the website each month. Whoever forgets gets our pick, moves: [{on: price, text: "R$6,022 a month, R$1,440 less"}]}
+    criteria:
+      - {id: wow, name: A surprise in month six, draw: dots, words: [none, a little, some, a lot, always]}
+      - {id: cost, name: Cost to fill and pack, draw: bar, unit: R$, less: true}
+      - {id: safe, name: A coffee they like, draw: dots, words: [a gamble, often, mostly, nearly always, always]}
+    pick: {id: two, why: "One they know and one surprise, for R$1 more than the simplest box.", sure: 3, unless: Ana can't roast two coffees on one Tuesday}
+    shifts:
+      - {when: box.guess = fixed, id: one, why: A surprise bag would wear off quickly., sure: 2, unless: you plan new coffees this year, first: cost}
+      - {when: box.guess = season, id: two, why: "A new surprise every season, next to one they know.", sure: 2}
+
+  - id: ship
+    tab: How it travels
+    q: How does the box get to people?
+    undo: {level: 2, text: "Going from the city to the whole country later is easy. The other way round, you'd have to cancel people."}
+    note: Any place it must reach, or a courier you trust?
+    guess:
+      say: reaching everybody matters more than arriving the next day
+      because: 59% of your customers live outside the city.
+      ask: Which would bother you more?
+      keep: true
+      answers:
+        - {id: reach, label: Bia in Recife wants the box. She can't have it., pic: {people: ["sad Bia (in Recife): I can't have the box"]}}
+        - {id: fresh, label: "Caio's box takes six days, and a corner is crushed.", say: freshness comes first, pic: {people: ["sad Caio: Six days for this? [package-open!:crushed]"]}}
+    options:
+      - {id: local, name: "By bike, only in São Paulo", what: Arrives the next day., pic: {icons: [bike, "map-pin:in the city"]}, good: [Two days after roasting, R$9 a box], bad: ["Only 1,640 of your 4,000 customers live there"], more: "The rider can also take back empty tins, if you want them reused.", marks: {reach: 1640, road: 1 = 1 day, cost: 9}, do: "Deliver by bike, in São Paulo only", moves: [{on: price, text: "R$4,109 a month, R$3,353 less"}]}
+      - {id: post, name: "By post, to the whole country", what: Arrives in 2 to 6 days., pic: {icons: [mail, "map:everywhere"]}, good: [All 4,000 customers can buy it], bad: [Some boxes will get lost or crushed, R$19 a box], more: "Coffee is at its best 5 to 20 days after roasting, so six days on the road hurts less than it sounds.", marks: {reach: 4000, road: 6 = 2 to 6 days, cost: 19}, do: Post it to the whole country}
+    criteria:
+      - {id: reach, name: Who can buy it, draw: people, of: 4000}
+      - {id: road, name: Days on the road, draw: squares, less: true}
+      - {id: cost, name: Delivery cost, draw: bar, unit: R$, less: true}
+    pick: {id: post, why: "Most of your customers live outside the city, and coffee is still at its best after six days.", sure: 2, unless: you'd be ashamed of a crushed box}
+    shifts:
+      - {when: price < 89, id: local, why: "At that price Ana needs a third day to pack, and by bike the coffee can wait for it.", sure: 1, first: cost}
+      - {when: ship.guess = fresh, id: local, why: "You give up 2,360 customers for now.", sure: 2, unless: income from it matters this spring, first: road}
+
+  - id: look
+    tab: The look
+    q: Which box would you be proud to see on a doorstep?
+    undo: {level: 1, text: Changed with the next print run.}
+    note: What do you like or dislike about them?
+    guess:
+      say: the box should look good enough to give away
+      because: A third of your December orders went to somebody else's address.
+      ask: Which box is closer to yours?
+      answers:
+        - {id: gift, label: The box is half the present., pic: {flow: "[user] You > [gift*] The box > [smile] A friend"}}
+        - {id: plain, label: Great coffee. The box goes in the bin., say: the coffee is the gift, pic: {flow: "[coffee*] The coffee > [package] The box > [trash-2] The bin"}}
+    options:
+      - {id: kraft, name: Brown card and a stamp, what: No extra cost., pic: {icons: ["package:plain card"]}, good: [Honest and cheap], bad: [Looks like most other boxes], more: Ana can stamp them herself., marks: {give: 1, cost: 0 = nothing, seen: 1}}
+      - {id: type, name: Big letters, what: R$1 more per box., pic: {icons: ["type:only letters"]}, good: [Readable from across the street], bad: [Says little about coffee], more: "One colour of ink, so it prints anywhere.", marks: {give: 2, cost: 1, seen: 5}}
+      - {id: colour, name: A new colour every month, what: R$2 more per box., pic: {icons: ["palette:one colour"]}, good: [People will want to keep them], bad: [Twelve print runs a year], more: Each month is a surprise before the box is open., marks: {give: 4, cost: 2, seen: 4}}
+      - {id: hills, name: "The hills, drawn", what: R$3 more per box., pic: {icons: ["mountain:the hills"]}, good: [Shows where the coffee comes from, The most like a gift], bad: [You need an illustrator once], more: "The drawing also works on bags, cards and the shop window.", marks: {give: 5, cost: 3, seen: 4}}
+      - {id: tin, name: A tin that comes back, what: R$11 more per box., pic: {icons: ["cylinder:a tin"]}, good: [Nothing is thrown away], bad: [By far the most expensive, Only works if people send it back], more: "With bikes the rider collects it. By post, the return costs as much as the way there.", marks: {give: 4, cost: 11, seen: 3}}
+    criteria:
+      - {id: give, name: Good as a gift, draw: dots, words: ["no", hardly, perhaps, "yes", very much]}
+      - {id: cost, name: Extra cost per box, draw: coins, unit: R$, less: true}
+      - {id: seen, name: Stands out, draw: dots, words: ["no", hardly, somewhat, "yes", very much]}
+    pick: {id: hills, why: You pay the illustrator only once., sure: 1, unless: another one makes you smile}
+    shifts:
+      - {when: look.guess = plain, id: kraft, why: So I wouldn't pay for the packaging., sure: 2, unless: people start giving it away, first: cost}
+
+  - id: price
+    tab: The price
+    kind: scale
+    q: "What does a box cost, delivery included?"
+    undo: {level: 2, text: Raising it later loses people. Lowering it annoys the first ones.}
+    note: Is there a price that would feel wrong to you?
+    do: "Charge {}, delivery included"
+    guess:
+      say: you'd rather earn well on fewer boxes than sell as many as possible
+      because: "You asked for steady income, not for reach."
+      ask: Which month would you rather have?
+      keep: true
+      answers:
+        - {id: earn, label: "About 240 people, and R$31 left from each box", pic: {parts: {What a box costs you: R$68, "Left*": R$31}}}
+        - {id: many, label: "About 300 people, and R$22 left from each box", say: more subscribers come first and profit later, pic: {parts: {What a box costs you: R$67, "Left*": R$22}}}
+    criteria:
+      - {id: earn, name: What you earn a month, unit: R$}
+      - {id: subs, name: People who subscribe}
+      - {id: left, name: Left from each box, unit: R$}
+    scale:
+      min: 69
+      max: 129
+      step: 5
+      unit: R$ a box
+      cut: {below: 89, text: "Over 300 boxes: too many for Ana's two days"}
+      points:
+        69: {earn: 1592, subs: 420, left: 4, parts: {Coffee: 37, Post: 19, Fees: 6, Look: 3, "Left for you*": 4}}
+        74: {earn: 3253, subs: 390, left: 8, parts: {Coffee: 37, Post: 19, Fees: 7, Look: 3, "Left for you*": 8}}
+        79: {earn: 4640, subs: 360, left: 13, parts: {Coffee: 37, Post: 19, Fees: 7, Look: 3, "Left for you*": 13}}
+        84: {earn: 5755, subs: 330, left: 17, parts: {Coffee: 37, Post: 19, Fees: 8, Look: 3, "Left for you*": 17}}
+        89: {earn: 6597, subs: 300, left: 22, parts: {Coffee: 37, Post: 19, Fees: 8, Look: 3, "Left for you*": 22}}
+        94: {earn: 7166, subs: 270, left: 27, parts: {Coffee: 37, Post: 19, Fees: 8, Look: 3, "Left for you*": 27}}
+        99: {earn: 7462, subs: 240, left: 31, parts: {Coffee: 37, Post: 19, Fees: 9, Look: 3, "Left for you*": 31}}
+        104: {earn: 7484, subs: 210, left: 36, parts: {Coffee: 37, Post: 19, Fees: 9, Look: 3, "Left for you*": 36}}
+        109: {earn: 7234, subs: 180, left: 40, parts: {Coffee: 37, Post: 19, Fees: 10, Look: 3, "Left for you*": 40}}
+        114: {earn: 6711, subs: 150, left: 45, parts: {Coffee: 37, Post: 19, Fees: 10, Look: 3, "Left for you*": 45}}
+        119: {earn: 5915, subs: 120, left: 49, parts: {Coffee: 37, Post: 19, Fees: 11, Look: 3, "Left for you*": 49}}
+        124: {earn: 4846, subs: 90, left: 54, parts: {Coffee: 37, Post: 19, Fees: 11, Look: 3, "Left for you*": 54}}
+        129: {earn: 3503, subs: 60, left: 58, parts: {Coffee: 37, Post: 19, Fees: 12, Look: 3, "Left for you*": 58}}
+    pick: {at: 99, why: Around here the box earns the most., sure: 2, unless: you want as many people as possible}
+    shifts:
+      - {when: price.guess = many, at: 89, why: This is the lowest price Ana can keep up with., sure: 1, unless: Ana gets help on packing days, first: subs}
+
+  - id: stack
+    tab: What it runs on
+    q: What takes the money every month?
+    undo: {level: 3, text: Moving later means every subscriber types their card in again.}
+    note: Any service you already use or refuse to use?
+    guess:
+      say: you don't want to look after software
+      because: "Nobody in the shop writes code, and I won't always be around."
+      ask: Which would bother you more?
+      keep: true
+      answers:
+        - {id: care, label: "Payments stop on a Sunday, and fixing it is up to you.", pic: {icons: [calendar-x:Sunday, "credit-card!:stopped", "wrench*:you"]}}
+        - {id: ownit, label: "Every box pays a fee, on screens you can't change.", say: "you want to own it, even if it's more work", pic: {parts: {Yours: 91, "Their fee!": 9}}}
+    options:
+      - {id: addon, name: The add-on your shop already offers, what: Switched on inside your website., pic: {layers: [Your shop, Their add-on]}, good: [Someone else keeps it running, Ready in 1 week], bad: ["You get their screens, not yours", Takes 5% of every box], more: "The 5% comes on top of the 4% for card payments, which you pay in any case.", marks: {care: 1, weeks: 6, fee: 8.91}, do: Use the subscription add-on of the current shop}
+      - {id: hosted, name: A payment company's own page, what: People leave your website to pay., pic: {flow: "[store] Your shop > [credit-card] Their page"}, good: [Takes 3% instead of 5%], bad: [Can't let people choose their coffees, 2 weeks of work], more: "It works well for one fixed product. The step to another website loses some people, and I can't tell you how many.", marks: {care: 1, weeks: 5, fee: 6.93}, do: Use the payment company's own page, moves: [{on: price, text: "R$7,937 a month, R$475 more"}]}
+      - {id: own, name: Something I build for you, what: "Your screens, your data.", pic: {icons: ["blocks*", hammer]}, good: [Can do anything you think of later, No extra fee], bad: [Somebody has to look after it, "5 weeks of work, taken from the first version"], more: "Worth it above roughly 1,000 boxes a month. Below that the fee is cheaper than the care.", marks: {care: 5, weeks: 2, fee: 3.96}, do: Build our own subscription service, moves: [{on: price, text: "R$8,650 a month, R$1,188 more"}]}
+    criteria:
+      - {id: care, name: Yours to look after, draw: dots, less: true, words: [hardly anything, a little, some, a lot, everything]}
+      - {id: weeks, name: Weeks left for the rest, draw: squares, of: 6, unit: weeks}
+      - {id: fee, name: Fees on each box, draw: bar, unit: R$, less: true}
+    pick: {id: addon, why: It is ready in a week and somebody else keeps it running., sure: 3, unless: "you expect over 1,000 boxes a month"}
+    shifts:
+      - {when: box = choose & stack.guess = ownit, id: own, why: "People choose their coffees, so it has to be built.", sure: 2}
+      - {when: stack.guess = ownit, id: own, why: "It takes 5 of the 7 weeks, so the first version gets small.", sure: 1, unless: the first version matters more, first: fee}
+
+  - id: first
+    tab: The first version
+    kind: many
+    q: What has to be ready on the first day?
+    undo: {level: 1, text: Everything can be added later.}
+    note: Anything missing from this list?
+    limit: {of: 6, unit: weeks}
+    guess:
+      say: nobody should feel trapped in a subscription
+      because: Your shop takes back opened bags without asking.
+      ask: Which would bother you more?
+      keep: true
+      answers:
+        - {id: free, label: "Three months away, and the boxes keep coming.", pic: {icons: [plane:away, package, package, "package!"]}}
+        - {id: firm, label: They take one box and never come back., say: it's fine to ask for three months first, pic: {time: {March: 1 box, "April!": gone, "May!": gone}}}
+    options:
+      - {id: skip, name: Skip or pause a month, takes: 1, pic: {icons: [calendar, "pause*"]}, good: [People stay subscribed through holidays.], marks: {keep: 5, bring: 1}}
+      - {id: gift, name: Give a box to somebody, takes: 2, pic: {icons: [gift, arrow-right, user]}, good: [Opens Mother's Day and Christmas.], marks: {keep: 1, bring: 5}}
+      - {id: cards, name: Tasting cards, takes: 0.5, pic: {icons: [notebook-text]}, good: [Tells people what they are drinking.], marks: {keep: 3, bring: 1}}
+      - {id: track, name: Your coffee was roasted today, takes: 1, pic: {icons: [smartphone, check]}, good: [The best moment to feel looked after.], marks: {keep: 3, bring: 1}}
+      - {id: pick, name: Choose your coffees page, takes: 2, pic: {icons: [coffee, mouse-pointer-click]}, good: [Needed if people pick their own coffees.], marks: {keep: 3, bring: 2}}
+      - {id: friend, name: "Bring a friend, get a bag", takes: 1.5, pic: {icons: [user, user-plus]}, good: [New subscribers without paying for ads.], marks: {keep: 1, bring: 5}}
+      - {id: member, name: Lower shop prices for subscribers, takes: 1, pic: {icons: [tag]}, good: [A reason to come by the shop.], marks: {keep: 3, bring: 1}}
+    criteria:
+      - {id: keep, name: Makes people stay, draw: dots, words: [hardly, a little, some, a lot, most of all]}
+      - {id: bring, name: Brings new people, draw: dots, words: [hardly, a little, some, a lot, most of all]}
+    pick: {ids: [skip, gift, cards, track], why: The rest fits in the six weeks left and makes the first box feel cared for., sure: 2, unless: "you'd rather have fewer things, better tested"}
+    shifts:
+      - {when: stack = own & box = choose, ids: [pick], why: "Building the payments leaves two weeks, and the page to choose coffees takes both.", sure: 2}
+      - {when: stack = own & launch = mothers, ids: [gift], why: "Building the payments leaves two weeks, and Mother's Day needs the gift.", sure: 2}
+      - {when: stack = own, ids: [skip, cards], why: Building the payments leaves two weeks., sure: 2}
+      - {when: box = choose, ids: [pick, skip, gift, cards], why: The page to choose coffees has to be there., sure: 2}
+      - {when: first.guess = firm, ids: [gift, friend, cards, track], why: "So skipping a month can wait, and new people come first.", sure: 1, first: bring}
+
+  - id: launch
+    tab: The first day
+    q: Who hears about it first?
+    undo: {level: 3, text: An email can't be unsent.}
+    note: Is there somebody you want to tell yourself?
+    guess:
+      say: your regulars should hear before anyone else
+      because: "They got the Christmas blend first, two years in a row."
+      ask: Who would you hate to disappoint?
+      keep: true
+      answers:
+        - {id: regulars, label: "Dona Lúcia, who buys from you every week", pic: {people: ["sad Dona Lúcia: You told strangers before me?"]}}
+        - {id: equal, label: "Davi, who found you yesterday", say: everybody should hear at the same time, pic: {people: ["sad Davi: They could order weeks before me?"]}}
+    options:
+      - {id: quiet, name: 200 regulars first, what: "They order on 2 March, everybody else on 30 March.", pic: {time: {2 Mar: 200 regulars, 30 Mar: everybody else}}, good: [Mistakes stay among friends, Ana starts with a small month], bad: [Income starts four weeks later], more: "With 200 people I expect 12 to 25 orders, which is enough to find what breaks.", marks: {who: 200, march: 18 = 12 to 25, weeks: 6}, do: Prepare the email to the 200 regulars for 2 March and the one to everybody else for 30 March}
+      - {id: all, name: The whole list at once, what: "4,000 emails on 2 March.", pic: {time: {2 Mar: everybody}}, good: [Full income from the first month], bad: ["If something breaks, everybody sees it"], more: It is also the largest single packing day Ana has ever had., marks: {who: 4000, march: 240, weeks: 6}, do: "Prepare one email to all 4,000 customers for 2 March"}
+      - {id: hundred, name: The first 100 places, what: "Open to everybody, closed at 100.", pic: {share: 100 of 240 who want it}, good: [Ana knows exactly how many boxes to pack], bad: [People who come late may be annoyed], more: Scarcity works once. The second time it looks like a trick., marks: {who: 4000, march: 100, weeks: 6}, do: "Prepare one email to all customers for 2 March, and close sign-up at 100 subscribers", moves: [{on: price, text: "R$3,109 a month, R$4,353 less"}]}
+      - {id: mothers, name: Wait for Mother's Day, what: "On sale on 26 April, for 9 May.", pic: {time: {2 Mar: nothing, 26 Apr: everybody}}, good: [Eight more weeks to build, The best gift week after Christmas], bad: [Two months without income from it], more: It only makes sense together with giving a box to somebody., marks: {who: 4000, march: 0 = none, weeks: 14}, do: Move the first day to 26 April and prepare the emails for Mother's Day (9 May)}
+    criteria:
+      - {id: who, name: Emails on day one, draw: people, of: 4000, unit: emails, less: true}
+      - {id: march, name: Boxes sold in March, draw: bar}
+      - {id: weeks, name: Weeks for building, draw: squares, of: 14, unit: weeks}
+    pick: {id: quiet, why: They forgive a mistake that strangers wouldn't., sure: 3, unless: you need the income in March}
+    shifts:
+      - {when: launch.guess = equal & ship = local, id: hundred, why: And 100 places fit what the city can take., sure: 1}
+      - {when: launch.guess = equal, id: all, why: I'd test every step the week before., sure: 1, unless: you're nervous about mistakes}
+
+clashes:
+  - {when: box = choose & stack = hosted, text: "People pick their coffees, but the payment company's page can't let them."}
+  - {when: box = choose & first lacks pick, text: "People pick their coffees, but the page for it isn't in the first version."}
+  - {when: ship = local & launch = all, text: "4,000 people get the email, and 2,360 of them can't buy the box."}
+  - {when: launch = mothers & first lacks gift, text: "You wait for Mother's Day, but giving a box to somebody isn't in the first version."}
+  - {when: price < 89 & ship = post, text: "Over 300 boxes take Ana 3 days to pack, and the coffee has to leave after 2."}
+calls:
+  - {say: Bills round down to the cent., why: It avoids arguments.}

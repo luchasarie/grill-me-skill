@@ -1,0 +1,9 @@
+<style>body{padding:28px 32px;font-size:20px;line-height:1.7;max-width:820px}.s{cursor:pointer;padding:3px 2px;border-bottom:2px solid transparent}.s:hover{border-color:var(--edge)}.s[aria-pressed=true]{background:#f7d9cf;text-decoration:line-through;text-decoration-color:var(--you)}</style>
+<p id="t"></p>
+<script>
+const S=["Hello everyone, here are the photos from the summer.","I took about four hundred and kept the good ones.","Sorry again that it took me until December.","The dog is in more of them than any of you.","If you want one printed, tell me by Sunday.","I know some of you don't like being in photos, so say so and I take it down."];
+let cut=new Set(saved||[]);
+document.getElementById("t").innerHTML=S.map((x,i)=>`<span class="s" role="button" tabindex="0" data-i="${i}" aria-pressed="${cut.has(i)}">${x}</span>`).join(" ");
+function flip(e){const b=e.target.closest(".s");if(!b)return;const i=+b.dataset.i;cut.has(i)?cut.delete(i):cut.add(i);b.setAttribute("aria-pressed",cut.has(i));const l=[...cut].sort();decide({say:l.length?`Cut from the letter: ${l.map(i=>`"${S[i]}"`).join(" ")}`:"Leave the letter as it is.",data:l})}
+addEventListener("click",flip);addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flip(e)}});
+</script>

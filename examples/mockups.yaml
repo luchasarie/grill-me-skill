@@ -1,0 +1,30 @@
+title: The settings screen
+ask: Pick the parts of the settings screen
+stage: mockups/screen.html
+
+decisions:
+  header:
+    tab: Header
+    q: Which header should the settings have?
+    options:
+      quiet: {name: A quiet line, what: "The title and four tabs, in one line", good: leaves more room for the settings, bad: you must know which tab to open, part: {header: mockups/header-quiet.html}}
+      search: {name: A search field, what: Type a word and the list gets shorter, good: finds a setting without knowing where it is, bad: takes twice the height, part: {header: mockups/header-search.html}}
+    pick: {id: search, why: "There are 40 settings, and most people come for one of them.", sure: 2, unless: you want to cut the list to ten}
+
+  list:
+    tab: List
+    q: How should the settings be listed?
+    options:
+      rows: {name: One long list, what: One setting per line, good: easy to scan from top to bottom, bad: nothing belongs together, part: {list: mockups/list-rows.html}}
+      groups: {name: Two groups, what: Alerts on the left and this computer on the right, good: everything fits without scrolling, bad: you look in two places, part: {list: mockups/list-groups.html}}
+    pick: {id: groups, why: Then all of it is visible at once., sure: 2}
+    shifts:
+      - {when: header = search, id: rows, why: "A search field shortens one list well, but leaves holes in groups.", sure: 2}
+
+  invite:
+    tab: Invite
+    q: How do you invite someone?
+    options:
+      form: {name: Fill in a form, good: you decide what each person may do, bad: one person at a time, pic: {html: mockups/invite-form.html, size: 560x480}}
+      link: {name: Share a link, good: one link for the whole team, bad: anyone who gets the link can join, pic: {html: mockups/invite-link.html, size: 560x480}}
+    pick: {id: form, why: Billing sits on the same account., sure: 3}
