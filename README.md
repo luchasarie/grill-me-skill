@@ -8,9 +8,9 @@ The agent does the research, draws a page with every open decision, and recommen
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-d97757)](https://code.claude.com/docs/en/skills)
 
-<a href="docs/demo.mp4"><img src="docs/demo.webp" alt="Animation: a cleanup removes Google login and looks like sabotage. Three hidden guesses appear. One is corrected on the /grill-me page, the suggestion changes from remove to keep, and the button comes back." width="420"></a>
+<a href="https://cdn.jsdelivr.net/gh/luchasarie/grill-me-skill@main/docs/demo.mp4"><img src="docs/demo.webp" alt="Animation: a cleanup removes Google login and looks like sabotage. Three hidden guesses appear. One is corrected on the /grill-me page, the suggestion changes from remove to keep, and the button comes back." width="420"></a>
 
-[Watch it with sound](docs/demo.mp4)
+[Watch it with sound](https://cdn.jsdelivr.net/gh/luchasarie/grill-me-skill@main/docs/demo.mp4)
 
 </div>
 
