@@ -8,11 +8,15 @@ The agent does the research, draws a page with every open decision, and recommen
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-d97757)](https://code.claude.com/docs/en/skills)
 
-<img src="docs/options.png" alt="A decision page: four options for a coffee box, compared by surprise, cost and taste, with one marked as the suggestion" width="900">
+<a href="docs/demo.mp4"><img src="docs/demo.webp" alt="Animation: a cleanup removes Google login and looks like sabotage. Three hidden guesses appear. One is corrected on the /grill-me page, the suggestion changes from remove to keep, and the button comes back." width="420"></a>
+
+[Watch it with sound](docs/demo.mp4)
 
 </div>
 
 ## What is on the page
+
+<img src="docs/options.png" alt="A decision page: four options for a coffee box, compared by surprise, cost and taste, with one marked as the suggestion" width="900">
 
 - **A recommendation for each decision**, with the reason, how sure the agent is, and what would change its mind.
 - **The agent's guesses about you**, shown as situations you recognise. Correct one and the recommendations that depend on it change.
